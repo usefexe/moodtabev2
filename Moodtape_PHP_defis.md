@@ -33,7 +33,7 @@ Votre base `moodtape` est prête : vous allez maintenant l'afficher et la faire 
 ## Niveau 3 — Ajouter avec un formulaire
 
 - **En tant que créateur·rice**, j'ajoute un morceau avec un formulaire : titre, artiste, genre, durée et playlist (liste déroulante remplie depuis la base).
-- **En tant que créateur·rice**, si le titre est vide ou si la durée n'est pas un nombre supérieur à 0, je vois un message d'erreur, et ce que j'avais tapé reste dans le formulaire.
+- **En tant que créateur·rice**,  e dans le formulaire.
 - **En tant que créateur·rice**, après l'ajout, je reviens sur la liste des morceaux et je vois « Morceau ajouté ».
 
 *Notions : `$_POST`, `$_SERVER['REQUEST_METHOD']`, validation en PHP, `INSERT` préparé, `header('Location: ...')`.*

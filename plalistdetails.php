@@ -25,5 +25,15 @@ $data =  $stmt->fetchAll();
     <?php endforeach;?>
   
   </ul>
+
+
+
+  <form method="post" action="">
+  <label for="name">name</label>
+  <input type="text" name="name">
+    <label for="name">name</label>
+  <input type="text">
+  </form>
+  
 </body>
 </html>

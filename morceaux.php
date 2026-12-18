@@ -1,7 +1,14 @@
 <?php 
 require_once './config/database.php';
-$stmt = $conection->query('select titre , artiste, genre, duree,ecoutes from morceaux;');
-$data = $stmt->fetchAll();
+$genre =$_GET['genre'] ?? '';
+
+$selectstm=$conection->query('select genre from morceaux group by genre');
+$select = $selectstm->fetchAll();
+$stmt = $conection->prepare("select titre , artiste, genre, duree,ecoutes from morceaux where genre like ? ;");
+ $stmt->execute(['%'.$genre.'%']);
+ $data = $stmt->fetchAll();
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,6 +18,16 @@ $data = $stmt->fetchAll();
  <title>Document</title>
 </head>
 <body>
+
+
+<form>
+    <select name="genre" id="" value="<?= $genre ?>">
+       <?php foreach($select as $col  ):?>
+         <option value="<?= $col['genre'] ?>"><?= $col['genre'] ?></option>
+        <?php endforeach?>
+    </select>
+    <button type="submit" role="submit" name="submit"> submit </button>
+</form>
  <table>
     <thead>
         <tr>
