@@ -63,9 +63,13 @@ $stmt = $conection->prepare("select id, titre , artiste, genre, duree,ecoutes fr
             <td><?= $dt['genre'] ?></td>
             <td><?= $dt['ecoutes'] ?></td>
              <td><?=number_format(((int)$dt['duree'])/60,2) .'min' ?></td>
-             <td><form method="post"><button  type="submit">supprimer</button>
+             <td style="display: flex; gap:4px;"><form method="post"><button  type="submit">supprimer</button>
             <input type="hidden" value="<?= $dt['id'] ?> " name='id'/>
-            </form></td>
+            </form>
+        <form method="post"><button  type="submit">ecouter </button>
+            <input type="hidden" value="<?= $dt['id'] ?> " name='idtoedite'/>
+            </form>
+        </td>
         </tr>
         <?php endforeach ?>
     </tbody>
